@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班級重要資訊佈告欄</title>
+    <!-- 引入 Tailwind CSS 進行響應式與樣式排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- 設定 Tailwind 自訂主題顏色 (溫暖大地/粉彩色系) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a18072',
+                            600: '#977669',
+                            700: '#846358',
+                            800: '#43302b',
+                        },
+                        peach: {
+                            50: '#fff5f2',
+                            100: '#ffe6df',
+                            200: '#ffccbe',
+                            300: '#ffb29d',
+                            500: '#ff7755',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 增加平滑滾動與字體設定 */
+        body {
+            font-family: 'Helvetica Neue', Arial, '微軟正黑體', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* 內容切換的淡入動畫 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-warm-50 text-warm-800 min-h-screen pb-12">
+
+    <!-- 頂部橫幅 Header -->
+    <header class="bg-white shadow-sm border-b border-warm-100 pt-10 pb-8 px-4 rounded-b-[2rem]">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="inline-block bg-peach-100 text-peach-500 p-4 rounded-full mb-3 shadow-sm">
+                <i class="fas fa-seedling text-3xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-warm-700 mb-2">武陵高中3年15班 資訊佈告欄</h1>
+            <p class="text-warm-500 font-medium" id="greeting-text">歡迎來到我們的班級小天地！</p>
+            <div class="mt-3 inline-flex items-center gap-2 bg-warm-50 px-4 py-1.5 rounded-full text-sm text-warm-600 border border-warm-200">
+                <i class="far fa-calendar-alt"></i>
+                <span id="current-date">載入日期中...</span>
+            </div>
+
+            <!-- 分頁切換大按鈕區 -->
+            <nav class="mt-8 grid grid-cols-3 sm:flex sm:flex-wrap justify-center gap-2 sm:gap-3">
+                <button id="btn-teacher" onclick="switchTab('teacher')" class="tab-btn">
+                    <i class="fas fa-comment-dots text-xl sm:text-2xl mb-1 sm:mb-2"></i>
+                    <span>導師的話</span>
+                </button>
+                <button id="btn-notice" onclick="switchTab('notice')" class="tab-btn">
+                    <i class="fas fa-bullhorn text-xl sm:text-2xl mb-1 sm:mb-2"></i>
+                    <span>重要事項</span>
+                </button>
+                <button id="btn-calendar" onclick="switchTab('calendar')" class="tab-btn">
+                    <i class="fas fa-calendar-check text-xl sm:text-2xl mb-1 sm:mb-2"></i>
+                    <span>行事曆</span>
+                </button>
+                <button id="btn-photos" onclick="switchTab('photos')" class="tab-btn">
+                    <i class="fas fa-images text-xl sm:text-2xl mb-1 sm:mb-2"></i>
+                    <span>班級相簿</span>
+                </button>
+                <button id="btn-links" onclick="switchTab('links')" class="tab-btn">
+                    <i class="fas fa-link text-xl sm:text-2xl mb-1 sm:mb-2"></i>
+                    <span>實用連結</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要內容區 (分頁顯示區塊) -->
+    <main class="max-w-2xl mx-auto px-4 mt-8">
+
+        <!-- (a) 分頁：導師的話 -->
+        <section id="tab-teacher" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-warm-100 relative overflow-hidden animate-fade-in block">
+            <!-- 裝飾用背景圖案 -->
+            <div class="absolute -right-4 -top-4 text-peach-50 opacity-50 text-9xl">
+                <i class="fas fa-quote-right"></i>
+            </div>
+            
+            <div class="flex items-center gap-3 mb-4 relative z-10">
+                <div class="bg-peach-100 w-10 h-10 rounded-full flex items-center justify-center text-peach-500">
+                    <i class="fas fa-comment-dots text-lg"></i>
+                </div>
+                <h2 class="text-xl font-bold text-warm-700">導師的話</h2>
+            </div>
+            <div class="relative z-10 text-warm-600 leading-relaxed bg-warm-50/50 p-5 rounded-2xl">
+                <p>親愛的同學們與家長好：</p>
+                <p class="mt-2">期中考剛結束，大家都辛苦了！接下來的週末請好好放鬆休息，準備迎接下半學期的挑戰。最近天氣轉涼，早晚溫差大，出門記得多加件薄外套，不要感冒囉！</p>
+                <p class="mt-4 text-right font-medium text-warm-700">— 李導師 敬上</p>
+            </div>
+        </section>
+
+        <!-- (b) 分頁：本週重要事項 -->
+        <section id="tab-notice" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-warm-100 hidden">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="bg-yellow-100 w-10 h-10 rounded-full flex items-center justify-center text-yellow-600">
+                    <i class="fas fa-bullhorn text-lg"></i>
+                </div>
+                <h2 class="text-xl font-bold text-warm-700">本週重要事項</h2>
+            </div>
+            <ul class="space-y-4">
+                <li class="flex items-start gap-3 bg-white p-3 rounded-xl border border-warm-100 shadow-sm">
+                    <div class="text-peach-500 mt-1"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <span class="font-bold text-warm-700">6/15 (三) 繳交回條</span>
+                        <p class="text-sm text-warm-500 mt-0.5">請記得繳交「校外教學家長同意書」，務必請家長簽名。</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3 bg-white p-3 rounded-xl border border-warm-100 shadow-sm">
+                    <div class="text-peach-500 mt-1"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <span class="font-bold text-warm-700">6/16 (四) 視力檢查</span>
+                        <p class="text-sm text-warm-500 mt-0.5">上午 10:00 將於健康中心進行視力檢查，有配戴眼鏡的同學請務必攜帶。</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3 bg-white p-3 rounded-xl border border-warm-100 shadow-sm">
+                    <div class="text-peach-500 mt-1"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <span class="font-bold text-warm-700">班費收繳提醒</span>
+                        <p class="text-sm text-warm-500 mt-0.5">尚未繳交本學期班費的同學，請於本週五前交給總務股長。</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- (c) 分頁：班級共同行事曆 -->
+        <section id="tab-calendar" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-warm-100 hidden">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="bg-green-100 w-10 h-10 rounded-full flex items-center justify-center text-green-600">
+                    <i class="fas fa-calendar-check text-lg"></i>
+                </div>
+                <h2 class="text-xl font-bold text-warm-700">班級共同行事曆</h2>
+            </div>
+            <p class="text-warm-500 text-sm mb-4">全班共同編輯的行事曆，包含每日小考與重要提醒事項。</p>
+            
+            <div class="aspect-video w-full rounded-2xl overflow-hidden border border-warm-200 shadow-inner bg-warm-50 flex items-center justify-center relative">
+                <iframe src="https://calendar.google.com/calendar/embed?src=zh-tw.taiwan%23holiday%40group.v.calendar.google.com&ctz=Asia%2FTaipei&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=1&showCalendars=0&showTz=0&bgcolor=%23fdf8f6" style="border: 0" width="100%" height="100%" frameborder="0" scrolling="no" class="absolute inset-0"></iframe>
+            </div>
+            
+            <div class="mt-5 text-center">
+                <a href="https://calendar.google.com/" target="_blank" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-6 rounded-full transition-colors shadow-md hover:shadow-lg">
+                    <i class="fas fa-edit"></i> 前往新增/編輯事項
+                </a>
+            </div>
+        </section>
+
+        <!-- (d) 分頁：班級共同相簿 (新增) -->
+        <section id="tab-photos" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-warm-100 hidden">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="bg-purple-100 w-10 h-10 rounded-full flex items-center justify-center text-purple-600">
+                    <i class="fas fa-images text-lg"></i>
+                </div>
+                <h2 class="text-xl font-bold text-warm-700">班級共同相簿</h2>
+            </div>
+            <p class="text-warm-600 leading-relaxed mb-6">
+                高中三年的點點滴滴都在這裡！歡迎同學和家長們隨時把運動會、校外教學或日常生活的美照上傳至共用 Google 相簿，一起收藏珍貴回憶。
+            </p>
+            
+            <div class="bg-warm-50 rounded-2xl border-2 border-dashed border-warm-200 p-8 text-center transition hover:border-purple-300 hover:bg-purple-50">
+                <div class="text-4xl text-purple-300 mb-3"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3 class="text-lg font-bold text-warm-700 mb-2">Google Photos 雲端相簿</h3>
+                <p class="text-sm text-warm-500 mb-5">所有人皆可瀏覽與新增照片</p>
+                <!-- href 請替換為該 Google Photos 實際的分享共用連結 -->
+                <a href="https://photos.google.com/" target="_blank" class="inline-flex items-center gap-2 bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-8 rounded-full transition-colors shadow-md hover:shadow-lg">
+                    <i class="fas fa-photo-video"></i> 前往班級相簿
+                </a>
+            </div>
+        </section>
+
+        <!-- (e) 分頁：學校重要連結 -->
+        <section id="tab-links" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-warm-100 hidden">
+            <div class="flex items-center gap-3 mb-5">
+                <div class="bg-blue-100 w-10 h-10 rounded-full flex items-center justify-center text-blue-500">
+                    <i class="fas fa-link text-lg"></i>
+                </div>
+                <h2 class="text-xl font-bold text-warm-700">學校重要連結</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+                <a href="https://www.wlsh.tyc.edu.tw/" target="_blank" class="flex flex-col items-center text-center gap-2 p-4 rounded-2xl bg-warm-50 hover:bg-peach-50 transition-colors border border-warm-100 hover:border-peach-200 group">
+                    <div class="bg-white w-12 h-12 rounded-full flex items-center justify-center text-warm-400 group-hover:text-peach-500 shadow-sm transition-colors">
+                        <i class="fas fa-school text-xl"></i>
+                    </div>
+                    <span class="text-sm font-bold text-warm-600 group-hover:text-warm-800">學校首頁</span>
+                </a>
+                
+                <a href="https://schoolsys.wlsh.tyc.edu.tw/auth/Auth/Login?sys=Auth" target="_blank" class="flex flex-col items-center text-center gap-2 p-4 rounded-2xl bg-warm-50 hover:bg-peach-50 transition-colors border border-warm-100 hover:border-peach-200 group">
+                    <div class="bg-white w-12 h-12 rounded-full flex items-center justify-center text-warm-400 group-hover:text-peach-500 shadow-sm transition-colors">
+                        <i class="fas fa-file-medical text-xl"></i>
+                    </div>
+                    <span class="text-sm font-bold text-warm-600 group-hover:text-warm-800">線上請假系統</span>
+                </a>
+
+                <a href="#" class="flex flex-col items-center text-center gap-2 p-4 rounded-2xl bg-warm-50 hover:bg-peach-50 transition-colors border border-warm-100 hover:border-peach-200 group">
+                    <div class="bg-white w-12 h-12 rounded-full flex items-center justify-center text-warm-400 group-hover:text-peach-500 shadow-sm transition-colors">
+                        <i class="fas fa-award text-xl"></i>
+                    </div>
+                    <span class="text-sm font-bold text-warm-600 group-hover:text-warm-800">成績查詢系統</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="mt-12 text-center text-warm-400 text-sm">
+        <p><i class="fas fa-heart text-peach-300"></i> 為315班用心製作</p>
+        <p class="mt-1">最後更新：<span id="last-update"></span></p>
+    </footer>
+
+    <!-- 互動邏輯腳本 -->
+    <script>
+        // 設定當前日期與問候語
+        const dateElement = document.getElementById('current-date');
+        const updateElement = document.getElementById('last-update');
+        const greetingElement = document.getElementById('greeting-text');
+        const now = new Date();
+        
+        dateElement.textContent = now.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+        updateElement.textContent = now.toLocaleDateString('zh-TW') + ' ' + now.toLocaleTimeString('zh-TW', {hour: '2-digit', minute:'2-digit'});
+
+        const hour = now.getHours();
+        if (hour < 12) greetingElement.textContent = '早安！開啟充滿活力的一天 ☀️';
+        else if (hour < 18) greetingElement.textContent = '午安！今天也繼續加油喔 ☕';
+        else greetingElement.textContent = '晚安！早點休息，明天見 🌙';
+
+        // 分頁切換功能邏輯
+        const tabs = ['teacher', 'notice', 'calendar', 'photos', 'links'];
+
+        // 定義按鈕未選中與選中時的樣式
+        const btnBaseClass = "tab-btn flex-1 min-w-[90px] sm:min-w-[110px] flex flex-col items-center justify-center py-3 px-2 rounded-2xl transition-all duration-300 font-bold text-sm sm:text-base border-2";
+        const btnInactiveClass = "bg-white text-warm-500 border-warm-100 hover:bg-peach-50 hover:border-peach-200 hover:-translate-y-0.5 shadow-sm";
+        const btnActiveClass = "bg-peach-500 text-white border-peach-500 shadow-md transform scale-105";
+
+        function switchTab(activeTabId) {
+            tabs.forEach(tabId => {
+                // 處理內容區塊的顯示與隱藏
+                const section = document.getElementById(`tab-${tabId}`);
+                if (tabId === activeTabId) {
+                    section.classList.remove('hidden');
+                    section.classList.add('animate-fade-in');
+                } else {
+                    section.classList.add('hidden');
+                    section.classList.remove('animate-fade-in');
+                }
+
+                // 處理上方大按鈕的樣式切換
+                const btn = document.getElementById(`btn-${tabId}`);
+                if (tabId === activeTabId) {
+                    btn.className = `${btnBaseClass} ${btnActiveClass}`;
+                } else {
+                    btn.className = `${btnBaseClass} ${btnInactiveClass}`;
+                }
+            });
+        }
+
+        // 頁面載入時，預設選中「導師的話」
+        switchTab('teacher');
+    </script>
+</body>
+</html>
